@@ -1,5 +1,6 @@
 from langchain_community.chat_models import ChatOpenAI
-from langchain.prompts import PromptTemplate
+from langchain_core.prompts import PromptTemplate
+
 
 def synthesize_final_answer(original_question, mini_questions, sub_answers):
     llm = ChatOpenAI(temperature=0)

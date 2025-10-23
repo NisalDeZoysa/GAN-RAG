@@ -1,5 +1,6 @@
 from langchain_community.chat_models import ChatOpenAI
-from langchain.prompts import PromptTemplate
+from langchain_core.prompts import PromptTemplate
+
 
 def generate_mini_questions(user_question, num_mini=3):
     llm = ChatOpenAI(temperature=0.5)

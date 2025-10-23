@@ -1,5 +1,6 @@
 from langchain_community.chat_models import ChatOpenAI
-from langchain.prompts import PromptTemplate
+from langchain_core.prompts import PromptTemplate
+
 
 def generate_sub_answer(question, docs):
     if not docs:
@@ -17,4 +18,4 @@ Answer based solely on the documents, citing specific sections where relevant. K
 """
     context_text = "\n---\n".join([f"Source: {doc.metadata.get('source', 'Unknown')}\n{doc.page_content}" for doc in docs])
     formatted = prompt_template.format(question=question, context=context_text)
-    return llm.predict(formatted)
+    return llm.invoke(formatted).content
